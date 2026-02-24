@@ -1,27 +1,29 @@
-In this DevOps task, you need to build and deploy a full-stack CRUD application using the MEAN stack (MongoDB, Express, Angular 15, and Node.js). The backend will be developed with Node.js and Express to provide REST APIs, connecting to a MongoDB database. The frontend will be an Angular application utilizing HTTPClient for communication.  
+# CRUD MEAN Stack Application
 
-The application will manage a collection of tutorials, where each tutorial includes an ID, title, description, and published status. Users will be able to create, retrieve, update, and delete tutorials. Additionally, a search box will allow users to find tutorials by title.
+## Project Setup
 
-## Project setup
+### Prerequisites
+- Docker & Docker Compose installed
+- Ubuntu VM (AWS, Azure, etc.)
+- Node.js & NPM installed (for local dev)
 
-### Node.js Server
+### Running Locally
+1. Clone the repo:
+```bash
+git clone https://github.com/<your-username>/crude-app.git
+cd crude-app
+```
 
-cd backend
+2. Build & run containers:
+```bash
+docker-compose up -d --build
+```
 
-npm install
+3. Access app:
+- Frontend: http://<VM_PUBLIC_IP>
+- Backend API: http://<VM_PUBLIC_IP>/api
 
-You can update the MongoDB credentials by modifying the `db.config.js` file located in `app/config/`.
-
-Run `node server.js`
-
-### Angular Client
-
-cd frontend
-
-npm install
-
-Run `ng serve --port 8081`
-
-You can modify the `src/app/services/tutorial.service.ts` file to adjust how the frontend interacts with the backend.
-
-Navigate to `http://localhost:8081/`
+### CI/CD Pipeline
+- GitHub Actions builds images on push to main branch  
+- Pushes images to Docker Hub  
+- Deploys to VM automatically via SSH + Docker Compose
